@@ -10,6 +10,12 @@ const IconDashboard = () => (
     <rect x="11" y="11" width="7" height="7" rx="1.5"/>
   </svg>
 );
+const IconHistory = () => (
+  <svg className="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6">
+    <path d="M10 3v7l4 2" />
+    <circle cx="10" cy="10" r="7" />
+  </svg>
+);
 
 const IconTasks = () => (
   <svg className="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -40,10 +46,21 @@ const IconLogout = () => (
 );
 
 const navItems = [
-  { label: 'Dashboard',   path: '/admin/dashboard',   Icon: IconDashboard   },
-  { label: 'Tasks',       path: '/admin/tasks',       Icon: IconTasks       },
-  { label: 'Submissions', path: '/admin/submissions', Icon: IconSubmissions },
-  { label: 'Talents',     path: '/admin/talents',     Icon: IconTalents     },
+  {
+    label: 'My Dashboard',
+    path: '/talent/dashboard',
+    Icon: IconDashboard,
+  },
+  {
+    label: 'My Tasks',
+    path: '/talent/tasks',
+    Icon: IconTasks,
+  },
+  {
+    label: 'Submission History',
+    path: '/talent/history',
+    Icon: IconHistory,
+  },
 ];
 
 const Sidebar = () => {

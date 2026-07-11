@@ -83,6 +83,12 @@ const getAllSubmissions = async (req, res) => {
 const reviewSubmission = async (req, res) => {
   const { reviewStatus } = req.body;
 
+if (!['Approved', 'Rejected'].includes(reviewStatus)) {
+  return res.status(400).json({
+    message: 'Invalid review status'
+  });
+}
+
   try {
     // — any string is accepted and stored
     const submission = await Submission.findByIdAndUpdate(
@@ -94,15 +100,193 @@ const reviewSubmission = async (req, res) => {
       .populate('talentId', 'name email');
 
     if (!submission) {
-      return res.status(404).json({ message: 'Submission not found' });
-    }
-    // — task stays 'Submitted' even after the submission is Approved/Rejected
-    // Proper flow: also update Task.status to 'Approved'/'Rejected'
+  return res.status(404).json({ message: 'Submission not found' });
+}
 
-    res.json(submission);
+// Update parent task status when submission is reviewed
+if (reviewStatus === 'Approved') {
+  await Task.findByIdAndUpdate(
+    submission.taskId._id || submission.taskId,
+    { status: 'Completed' }
+  );
+}
+
+if (reviewStatus === 'Rejected') {
+  await Task.findByIdAndUpdate(
+    submission.taskId._id || submission.taskId,
+    { status: 'Open' }
+  );
+}
+
+res.json(submission);
+    
+    
+    
+    
+
+    
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
 };
 
-module.exports = { submitTask, getSubmission, getAllSubmissions, reviewSubmission };
+// @desc Get submission history for logged-in talent
+// @route GET /api/submissions/history
+// @access Talent
+const getSubmissionHistory = async (req, res) => {
+  try {
+    const submissions = await Submission.find({
+      talentId: req.user._id,
+    })
+      .populate('taskId', 'title')
+      .sort({ createdAt: -1 });
+
+    res.json(submissions);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+module.exports = {
+  submitTask,
+  getSubmission,
+  getAllSubmissions,
+  reviewSubmission,
+  getSubmissionHistory,
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
