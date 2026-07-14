@@ -19,12 +19,10 @@ const CreateTaskModal = ({ onClose, onCreated }) => {
   });
 
   const [talents, setTalents] = useState([]);
-  const [loadingTalents, setLoadingTalents] = useState(false);
+  const [loadingTalents, setLoadingTalents] = useState(true);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    setLoadingTalents(true);
-
     fetchTalents()
       .then(({ data }) => setTalents(data))
       .catch(() => alert('Failed to load talents'))

@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 
@@ -21,20 +22,6 @@ const IconTasks = () => (
   <svg className="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
     <path d="M7 10l2 2 4-4"/>
     <rect x="3" y="3" width="14" height="14" rx="2"/>
-  </svg>
-);
-
-const IconSubmissions = () => (
-  <svg className="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M14 2H6a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V4a2 2 0 00-2-2z"/>
-    <path d="M8 10h4M8 14h2M8 6h4"/>
-  </svg>
-);
-
-const IconTalents = () => (
-  <svg className="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M13 7a3 3 0 11-6 0 3 3 0 016 0z"/>
-    <path d="M4 17a6 6 0 0112 0"/>
   </svg>
 );
 

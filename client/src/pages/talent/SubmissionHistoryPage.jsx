@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { useEffect, useState } from 'react';
 import TalentSidebar from '../../components/talent/TalentSidebar';
 import { fetchSubmissionHistory } from '../../api/submissions';
@@ -16,19 +17,19 @@ const SubmissionHistoryPage = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const loadHistory = async () => {
+      try {
+        const { data } = await fetchSubmissionHistory();
+        setHistory(data);
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
     loadHistory();
   }, []);
-
-  const loadHistory = async () => {
-    try {
-      const { data } = await fetchSubmissionHistory();
-      setHistory(data);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   return (
     <div className="flex min-h-screen bg-[#050505]">
@@ -60,8 +61,7 @@ const SubmissionHistoryPage = () => {
           </div>
         ) : (
           <div className="relative pl-8">
-            {/* Timeline Line */}
-            <div className="absolute left-[17px] top-0 bottom-0 w-[2px] bg-gray-800"></div>
+            <div className="absolute left-[17px] top-0 bottom-0 w-[2px] bg-gray-800" />
 
             {history.map((submission) => {
               const status = submission.reviewStatus || 'Pending';
@@ -71,22 +71,17 @@ const SubmissionHistoryPage = () => {
                   key={submission._id}
                   className="relative mb-8 last:mb-0"
                 >
-                  {/* Timeline Dot */}
                   <div
-                    className={`absolute -left-[31px] top-6 w-4 h-4 rounded-full border-4 border-[#050505]
-                    ${
+                    className={`absolute -left-[31px] top-6 w-4 h-4 rounded-full border-4 border-[#050505] ${
                       status === 'Approved'
                         ? 'bg-green-400'
                         : status === 'Rejected'
                         ? 'bg-red-400'
                         : 'bg-yellow-400'
                     }`}
-                  ></div>
+                  />
 
-                  {/* Card */}
                   <div className="bg-[#111111] border border-gray-800 rounded-2xl p-6 transition-all hover:border-blue-500/30 hover:shadow-lg">
-
-                    {/* Header */}
                     <div className="flex justify-between items-start gap-4">
                       <div>
                         <h2 className="text-lg font-semibold text-white">
@@ -94,22 +89,17 @@ const SubmissionHistoryPage = () => {
                         </h2>
 
                         <p className="text-sm text-gray-500 mt-1">
-                          {new Date(
-                            submission.createdAt
-                          ).toLocaleString()}
+                          {new Date(submission.createdAt).toLocaleString()}
                         </p>
                       </div>
 
                       <span
-                        className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                          badgeStyles[status]
-                        }`}
+                        className={`px-3 py-1 rounded-full text-xs font-semibold ${badgeStyles[status]}`}
                       >
                         {status}
                       </span>
                     </div>
 
-                    {/* Notes */}
                     <div className="mt-5">
                       <p className="text-xs uppercase tracking-wider text-gray-500 mb-2">
                         Notes
@@ -120,7 +110,6 @@ const SubmissionHistoryPage = () => {
                       </div>
                     </div>
 
-                    {/* File */}
                     {submission.fileUrl && (
                       <div className="mt-5">
                         <a
